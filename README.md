@@ -117,13 +117,15 @@ Deploy the frontend and backend as **two separate Vercel projects** from this re
 3. Add `VITE_API_BASE_URL` as an environment variable, pointing to the deployed API base URL, for example `https://your-api.vercel.app/api`.
 4. Deploy and note the resulting frontend origin.
 
+Set this variable for the Vercel Production environment before building. In production, the frontend no longer falls back to `localhost`; if the variable is omitted it requests a same-origin `/api`, which is only suitable when the API is served from that frontend origin.
+
 ### Backend project
 
 1. Import the same repository as another Vercel project and set **Root Directory** to `backend`.
 2. Add `DATABASE_URL` using the Neon PostgreSQL connection string and set `NODE_ENV=production`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and a stable `SESSION_SECRET`.
 3. Set `CORS_ORIGIN` to the exact deployed frontend origin (no trailing slash). Multiple explicitly allowed origins can be comma-separated.
 4. Deploy. `backend/api/[...path].js` exposes the Express app as a Vercel Function for the API paths.
-5. Configure `VITE_API_BASE_URL` in the frontend project to `https://your-api.vercel.app/api` and redeploy the frontend.
+5. Configure `VITE_API_BASE_URL` in the frontend project to `https://your-api.vercel.app/api` and redeploy the frontend. The public profile image is served from this API's `/api/assets/profile-photo` route; if production uses a different Neon database from local development, upload the photo through the deployed admin dashboard so it is saved to the production database.
 6. Run migrations and seed once against the production database from a trusted local environment with the production `DATABASE_URL` set:
 
    ```sh
@@ -137,6 +139,7 @@ For reliable admin cookies, use frontend and API hostnames under the same custom
 
 ## Personalization
 
+- The verified portrait in `frontend/src/assets/abebech-profile.jpg` is the public fallback; a profile image returned by the configured API takes precedence. Upload a replacement through the deployed admin dashboard to store it in the production database.
 - The CV download action stays disabled until a real CV has been uploaded through the admin dashboard.
 - Social links are omitted until real profile URLs are configured.
 - Project GitHub and live demo controls appear only when their corresponding database URL fields contain a real URL.

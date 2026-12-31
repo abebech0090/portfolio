@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Code2, Download, MapPin, Sparkles } from 'lucide-react';
 import { getAssetUrl } from '../services/api.js';
+import profilePhoto from '../assets/abebech-profile.jpg';
 
 export default function HeroSection({ t, photoUrl, cvUrl }) {
   const [displayedPhrase, setDisplayedPhrase] = useState('');
+  const [portraitSrc, setPortraitSrc] = useState(profilePhoto);
+
+  useEffect(() => {
+    setPortraitSrc(photoUrl ? getAssetUrl(photoUrl) : profilePhoto);
+  }, [photoUrl]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -65,15 +71,13 @@ export default function HeroSection({ t, photoUrl, cvUrl }) {
           </div>
           <div className="hero-location"><MapPin size={15} />{t.about.location}</div>
         </div>
-        <div className="hero-visual" aria-label={photoUrl ? t.hero.portraitPhotoAlt : t.hero.portraitAlt}>
+        <div className="hero-visual" aria-label={t.hero.portraitPhotoAlt}>
           <div className="visual-orbit orbit-outer" />
           <div className="visual-orbit orbit-inner" />
           <div className="portrait-card">
             <div className="portrait-window"><span /><span /><span /></div>
             <div className="portrait-art">
-              {photoUrl
-                ? <img className="portrait-photo" src={getAssetUrl(photoUrl)} alt={t.hero.portraitPhotoAlt} />
-                : <><div className="portrait-halo" /><div className="portrait-silhouette"><div className="portrait-head" /><div className="portrait-body" /></div></>}
+              <img className="portrait-photo" src={portraitSrc} alt={t.hero.portraitPhotoAlt} onError={() => setPortraitSrc(profilePhoto)} />
               <div className="portrait-code"><Code2 size={21} /><span>{t.hero.portraitNote}</span></div>
             </div>
             <div className="portrait-caption"><span className="caption-line" />{t.hero.role}</div>

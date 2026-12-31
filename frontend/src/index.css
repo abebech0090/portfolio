@@ -110,12 +110,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .portrait-window span:nth-child(3) { background: var(--gold); }
 .portrait-art { position: absolute; inset: 34px 0 41px; overflow: hidden; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 62%, rgba(212,175,55,.31), transparent 58%); }
 .portrait-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.portrait-halo { position: absolute; width: 70%; aspect-ratio: 1; border: 1px solid rgba(212,175,55,.3); border-radius: 50%; box-shadow: 0 0 55px rgba(212,175,55,.2), inset 0 0 48px rgba(212,175,55,.1); }
-.portrait-silhouette { position: relative; width: 52%; height: 80%; margin-top: 43px; }
-.portrait-head { position: absolute; z-index: 1; top: 8%; left: 31%; width: 39%; aspect-ratio: .86; border-radius: 45% 45% 43% 43%; background: linear-gradient(145deg,#d7b4a9,#a98256 85%); box-shadow: inset -10px -8px 15px rgba(0,0,0,.22); }
-.portrait-head::before { content: ''; position: absolute; width: 120%; height: 62%; top: -12%; left: -10%; border-radius: 52% 47% 25% 35%; background: linear-gradient(120deg,#19140a,#31260f 70%,#443514); }
-.portrait-body { position: absolute; bottom: 0; left: 3%; width: 95%; height: 57%; border-radius: 48% 48% 8% 8%; background: linear-gradient(128deg,#8b6900,#5a4815 62%,#272114); }
-.portrait-body::after { content: ''; position: absolute; left: 48%; top: 0; width: 2px; height: 100%; background: rgba(212,175,55,.25); }
 .portrait-code { position: absolute; z-index: 2; right: 9%; bottom: 8%; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(212,175,55,.18); border-radius: 6px; padding: 9px 10px; background: rgba(20,20,20,.85); color: var(--gold-bright); font-size: 8px; backdrop-filter: blur(10px); }
 .portrait-caption { position: absolute; bottom: 0; left: 17px; display: flex; align-items: center; gap: 8px; height: 40px; color: var(--muted); font-size: 9px; }
 .caption-line { width: 18px; height: 1px; background: var(--gold); }

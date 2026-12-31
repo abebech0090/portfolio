@@ -54,16 +54,28 @@ function Portfolio() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([getProjects(), getPublicProfile(), getPublicCertificates()])
-      .then(([projectData, profileData, certificateData]) => {
+    getProjects()
+      .then((projectData) => {
         if (!active) return;
         setProjects(projectData);
-        setProfile(profileData);
-        setCertificates(certificateData);
         setProjectsStatus('loaded');
       })
       .catch(() => {
         if (active) setProjectsStatus('error');
+      });
+    getPublicProfile()
+      .then((profileData) => {
+        if (active) setProfile(profileData);
+      })
+      .catch(() => {
+        if (active) setProfile(null);
+      });
+    getPublicCertificates()
+      .then((certificateData) => {
+        if (active) setCertificates(certificateData);
+      })
+      .catch(() => {
+        if (active) setCertificates([]);
       });
     return () => { active = false; };
   }, []);
