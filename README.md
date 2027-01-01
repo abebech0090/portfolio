@@ -113,7 +113,7 @@ Create a **Web Service** for this repository and configure it to run from the re
 - **Build Command:** `npm ci --workspace=backend --include-workspace-root=false`
 - **Start Command:** `npm run start -w backend`
 
-The backend is an Express app with no compile/build step, so do not use `npm run build` as its Build Command. The root `build` script builds the frontend only. The backend entry point is `backend/src/server.js`, which listens on Render's `PORT` environment variable.
+The backend is an Express app with no compile/build step, so do not use `npm run build` as its Build Command. The root `build` script builds the frontend only. The backend entry point is `backend/src/server.js`, which listens on Render's `PORT` environment variable. It trusts one Render/Vercel proxy hop in deployment so secure cookies work behind TLS termination.
 
 Set `DATABASE_URL`, `NODE_ENV=production`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, and `CORS_ORIGIN` in the Render service's environment. For the current frontend deployment, set `CORS_ORIGIN=https://portfolio-eta-lac-90wv0jy8fa.vercel.app` (no trailing slash, and not the backend URL); comma-separate additional production origins if needed. Run `npm run db:migrate -w backend` and `npm run db:seed -w backend` once against the production database, then verify `/api/health`.
 
@@ -125,11 +125,11 @@ Deploy the frontend and backend as **two separate Vercel projects** from this re
 
 1. Import the repository in Vercel and set **Root Directory** to `frontend`.
 2. Use the Vite preset. Build command: `npm run build`; output directory: `dist`.
-3. The frontend's `vercel.json` rewrites `/admin` to `index.html` for direct visits and refreshes; API and static asset paths are not rewritten.
-4. `frontend/.env.production` points `VITE_API_BASE_URL` to `https://portfolio-3-rzch.onrender.com/api`. The variable is public configuration, not a secret; set the same value in Vercel only if you want to override the file.
+3. The frontend's `vercel.json` proxies `/api/*` to Render and rewrites `/admin` to `index.html`. Static assets are not rewritten.
+4. `frontend/.env.production` sets `VITE_API_BASE_URL=/api`, so browser API and session-cookie traffic stays same-origin through Vercel.
 5. Deploy and note the resulting frontend origin.
 
-The checked-in `frontend/.env.production` value is used during Vercel production builds, so no Vercel environment variable is required. If you override `VITE_API_BASE_URL` in Vercel, use the same Render API URL and redeploy after changing it.
+The checked-in `frontend/.env.production` value is used during Vercel production builds, so no Vercel environment variable is required. If `VITE_API_BASE_URL` is already set in Vercel, remove that override or change it to `/api`, then redeploy.
 
 ### Backend project
 

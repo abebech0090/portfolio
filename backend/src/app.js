@@ -33,7 +33,7 @@ if (!process.env.SESSION_SECRET) {
 }
 
 app.disable('x-powered-by');
-app.set('trust proxy', process.env.VERCEL ? 1 : false);
+app.set('trust proxy', (process.env.VERCEL || process.env.RENDER) ? 1 : false);
 app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
