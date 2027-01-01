@@ -115,7 +115,7 @@ Create a **Web Service** for this repository and configure it to run from the re
 
 The backend is an Express app with no compile/build step, so do not use `npm run build` as its Build Command. The root `build` script builds the frontend only. The backend entry point is `backend/src/server.js`, which listens on Render's `PORT` environment variable. It trusts one Render/Vercel proxy hop in deployment so secure cookies work behind TLS termination.
 
-Set `DATABASE_URL`, `NODE_ENV=production`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, and `CORS_ORIGIN` in the Render service's environment. For the current frontend deployment, set `CORS_ORIGIN=https://portfolio-eta-lac-90wv0jy8fa.vercel.app` (no trailing slash, and not the backend URL); comma-separate additional production origins if needed. Run `npm run db:migrate -w backend` and `npm run db:seed -w backend` once against the production database, then verify `/api/health`.
+Set `DATABASE_URL`, `NODE_ENV=production`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, and `CORS_ORIGIN` in the Render service's environment. For the current frontend deployment, set `CORS_ORIGIN=https://portfolio-eta-lac-90wv0jy8fa.vercel.app` (no trailing slash, and not the backend URL); the exact production origin is also included as a default, and comma-separated environment origins remain supported. Run `npm run db:migrate -w backend` and `npm run db:seed -w backend` once against the production database, then verify `/api/health`.
 
 ## Deploy to Vercel
 

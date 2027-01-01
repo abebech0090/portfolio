@@ -6,6 +6,7 @@ import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import { randomBytes } from 'node:crypto';
 import { getPool } from './config/database.js';
+import { allowedOrigins } from './config/allowedOrigins.js';
 import contactRoutes from './routes/contactRoutes.js';
 import projectRoutes from './routes/projectRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
@@ -16,10 +17,6 @@ import { notFound } from './middleware/notFound.js';
 import rateLimit from 'express-rate-limit';
 
 const app = express();
-const configuredOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
 const PgSession = connectPgSimple(session);
 const sessionSecret = process.env.SESSION_SECRET || randomBytes(32).toString('hex');
 const analyticsLimiter = rateLimit({
@@ -37,7 +34,7 @@ app.set('trust proxy', (process.env.VERCEL || process.env.RENDER) ? 1 : false);
 app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || configuredOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
     console.warn('Request rejected: CORS_ORIGIN_DENIED');

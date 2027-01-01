@@ -5,15 +5,12 @@ import { getDashboard, getMessages, uploadAsset, deleteAsset } from '../controll
 import { deleteProject, listAdminProjects, saveProject } from '../controllers/adminProjectController.js';
 import { getProfile, putProfile } from '../controllers/adminProfileController.js';
 import { adminConfigurationReady, requireAdmin, requireSameOrigin } from '../middleware/adminAuth.js';
+import { allowedOrigins } from '../config/allowedOrigins.js';
 import { readAnalytics } from '../services/analyticsService.js';
 import { deleteCertificate, listAdminCertificates, saveCertificate } from '../controllers/certificateController.js';
 
 const router = Router();
-const origins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
-const sameOrigin = requireSameOrigin(origins);
+const sameOrigin = requireSameOrigin(allowedOrigins);
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
