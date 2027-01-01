@@ -115,7 +115,7 @@ Create a **Web Service** for this repository and configure it to run from the re
 
 The backend is an Express app with no compile/build step, so do not use `npm run build` as its Build Command. The root `build` script builds the frontend only. The backend entry point is `backend/src/server.js`, which listens on Render's `PORT` environment variable.
 
-Set `DATABASE_URL`, `NODE_ENV=production`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, and `CORS_ORIGIN` in the Render service's environment. Set `CORS_ORIGIN` to the exact deployed frontend origin. Run `npm run db:migrate -w backend` and `npm run db:seed -w backend` once against the production database, then verify `/api/health`.
+Set `DATABASE_URL`, `NODE_ENV=production`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, and `CORS_ORIGIN` in the Render service's environment. For the current frontend deployment, set `CORS_ORIGIN=https://portfolio-eta-lac-90wv0jy8fa.vercel.app` (no trailing slash, and not the backend URL); comma-separate additional production origins if needed. Run `npm run db:migrate -w backend` and `npm run db:seed -w backend` once against the production database, then verify `/api/health`.
 
 ## Deploy to Vercel
 
@@ -125,10 +125,10 @@ Deploy the frontend and backend as **two separate Vercel projects** from this re
 
 1. Import the repository in Vercel and set **Root Directory** to `frontend`.
 2. Use the Vite preset. Build command: `npm run build`; output directory: `dist`.
-3. Add `VITE_API_BASE_URL` as an environment variable, pointing to the deployed API base URL, for example `https://your-api.vercel.app/api`.
+3. `frontend/.env.production` points `VITE_API_BASE_URL` to `https://portfolio-3-rzch.onrender.com/api`. The variable is public configuration, not a secret; set the same value in Vercel only if you want to override the file.
 4. Deploy and note the resulting frontend origin.
 
-Set this variable for the Vercel Production environment before building. In production, the frontend no longer falls back to `localhost`; if the variable is omitted it requests a same-origin `/api`, which is only suitable when the API is served from that frontend origin.
+The checked-in `frontend/.env.production` value is used during Vercel production builds, so no Vercel environment variable is required. If you override `VITE_API_BASE_URL` in Vercel, use the same Render API URL and redeploy after changing it.
 
 ### Backend project
 
