@@ -106,6 +106,17 @@ Portfolio analytics record only aggregate daily event counts by page path (page 
 4. Run `npm run db:migrate` and `npm run db:seed` with that connection string configured.
 5. Check `GET /api/health`; a healthy response includes `"database":"connected"`.
 
+## Deploy the backend to Render
+
+Create a **Web Service** for this repository and configure it to run from the repository root (leave **Root Directory** blank). Use:
+
+- **Build Command:** `npm ci --workspace=backend --include-workspace-root=false`
+- **Start Command:** `npm run start -w backend`
+
+The backend is an Express app with no compile/build step, so do not use `npm run build` as its Build Command. The root `build` script builds the frontend only. The backend entry point is `backend/src/server.js`, which listens on Render's `PORT` environment variable.
+
+Set `DATABASE_URL`, `NODE_ENV=production`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, and `CORS_ORIGIN` in the Render service's environment. Set `CORS_ORIGIN` to the exact deployed frontend origin. Run `npm run db:migrate -w backend` and `npm run db:seed -w backend` once against the production database, then verify `/api/health`.
+
 ## Deploy to Vercel
 
 Deploy the frontend and backend as **two separate Vercel projects** from this repository.
