@@ -18,6 +18,7 @@ export function requireSameOrigin(configuredOrigins) {
   return (req, res, next) => {
     const origin = req.get('origin');
     if (!origin || !configuredOrigins.includes(origin)) {
+      console.warn('Admin request rejected: CSRF_ORIGIN_DENIED');
       return res.status(403).json({
         error: { code: 'CSRF_ORIGIN_DENIED', message: 'This request origin is not allowed.' },
       });

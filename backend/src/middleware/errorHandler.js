@@ -18,7 +18,7 @@ export function errorHandler(error, _req, res, _next) {
   }
 
   const databaseError = error.code === 'DATABASE_NOT_CONFIGURED' || error.code?.startsWith('08') || error.code?.startsWith('23') || error.code?.startsWith('42');
-  console.error('Request failed:', error.code || error.name, error.message);
+  console.error('Request failed:', _req.method, _req.route?.path || 'unmatched route', error.code || error.name);
 
   if (databaseError || error.code) {
     return res.status(503).json({

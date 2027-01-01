@@ -40,6 +40,7 @@ app.use(cors({
     if (!origin || configuredOrigins.includes(origin)) {
       return callback(null, true);
     }
+    console.warn('Request rejected: CORS_ORIGIN_DENIED');
     const error = new Error('Origin is not allowed by CORS.');
     error.code = 'CORS_ORIGIN_DENIED';
     return callback(error);

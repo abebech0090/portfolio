@@ -19,7 +19,7 @@ export function getPool() {
       connectionTimeoutMillis: 15_000,
     });
     pool.on('error', (error) => {
-      console.error('Unexpected PostgreSQL pool error:', error.message);
+      console.error('Unexpected PostgreSQL pool error:', error.code || error.name);
     });
   }
   return pool;

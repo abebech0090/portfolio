@@ -17,6 +17,28 @@ function translate(language, phrase, replacements = {}) {
   return text.replace(/\{(\w+)\}/g, (match, key) => (key in replacements ? replacements[key] : match));
 }
 
+function getAuthErrorMessage(error) {
+  if (error.message === 'CORS_ORIGIN_DENIED' || error.message === 'CSRF_ORIGIN_DENIED') {
+    return 'This site is not allowed to sign in. Check CORS_ORIGIN in the Render environment.';
+  }
+  if (error.message === 'ADMIN_NOT_CONFIGURED') {
+    return 'Admin login is not configured. Set ADMIN_EMAIL and ADMIN_PASSWORD_HASH in the backend environment.';
+  }
+  if (error.message === 'SERVICE_UNAVAILABLE' || error.status === 503) {
+    return 'The authentication service is unavailable. Check Render logs and the database session table.';
+  }
+  if (error.status === 429) {
+    return 'Too many sign-in attempts. Try again in 15 minutes.';
+  }
+  if (error.status === 401) {
+    return 'Email or password is incorrect.';
+  }
+  if (error.message === 'network') {
+    return 'Could not reach the API. Check the Vercel API proxy and Render service.';
+  }
+  return 'Unable to sign in. Check that the API and database are available.';
+}
+
 function readAdminLanguage() {
   try {
     return window.localStorage.getItem(languageStorageKey) === 'am' ? 'am' : 'en';
@@ -659,11 +681,12 @@ export default function AdminDashboard() {
         return loadData().catch(() => setLoadError('Dashboard data could not be loaded. Check the API and database connection.'));
       })
       .catch((error) => {
-        if (error.status === 503) setAuthError('Admin login is not configured. Set ADMIN_EMAIL and ADMIN_PASSWORD_HASH in the backend environment.');
-        setAuth(error.status === 503 ? 'unavailable' : 'anonymous');
-        if (error.status !== 503 && error.status !== 401) {
-          setAuthError('Unable to verify the admin session. Check that the API is available.');
+        if (error.status === 401) {
+          setAuth('anonymous');
+          return;
         }
+        setAuth(error.status === 503 ? 'unavailable' : 'anonymous');
+        setAuthError(getAuthErrorMessage(error));
       });
   }, [loadData]);
 
@@ -679,15 +702,7 @@ export default function AdminDashboard() {
         setLoadError('Signed in, but dashboard data could not be loaded. Check the API and database connection.');
       }
     } catch (error) {
-      if (error.status === 503 || error.message === 'ADMIN_NOT_CONFIGURED') {
-        setAuthError('Admin login is not configured. Set ADMIN_EMAIL and ADMIN_PASSWORD_HASH in the backend environment.');
-      } else if (error.status === 429) {
-        setAuthError('Too many sign-in attempts. Try again in 15 minutes.');
-      } else if (error.status === 401) {
-        setAuthError('Email or password is incorrect.');
-      } else {
-        setAuthError('Unable to sign in. Check that the API and database are available.');
-      }
+      setAuthError(getAuthErrorMessage(error));
       setAuth('anonymous');
     } finally {
       setBusy(false);
